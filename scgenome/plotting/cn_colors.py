@@ -341,7 +341,7 @@ def map_categorical_colors(values, cmap=None):
         for level, color in list(level_colors.items()):
             if isinstance(color, str) and color.startswith('#'):
                 level_colors[level] = np.array(
-                    list(cn_colors.hex_to_rgb(color)) + [255], dtype=float) / 255.
+                    list(hex_to_rgb(color)) + [255], dtype=float) / 255.
 
     value_colors = np.zeros(values.shape + (4,))
     for level, color in level_colors.items():
